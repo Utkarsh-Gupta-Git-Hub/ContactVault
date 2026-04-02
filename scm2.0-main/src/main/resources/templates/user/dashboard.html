@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title data-th-text="${loggedInUser.name}+' |  Dashboard'">
+      Profile Page
+    </title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- sidebar -->
+
+      <!-- user is logged in : sidebar -->
+
+     <div th:if="${loggedInUser}">
+  <!-- Sidebar -->
+  <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+</div>
+
+<!-- Main Content -->
+<div class="sm:pl-64 pt-20 min-h-screen bg-gray-100">
+
+  <div class="max-w-5xl mx-auto px-6">
+
+    <!-- Welcome Card -->
+    <div class="bg-white shadow-xl rounded-2xl p-8 text-center">
+
+      <h1 class="text-4xl font-bold text-gray-800 mb-4">
+        Welcome, <span class="text-blue-600" 
+        th:text="${loggedInUser.name}">User</span> 👋
+      </h1>
+
+      <p class="text-gray-600 text-lg leading-relaxed">
+        Manage your contacts, explore your profile, and access all features of 
+        <span class="font-semibold text-blue-500">ContactVault</span>.
+      </p>
+
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+
+      <!-- Contacts -->
+      <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition">
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">📇 Contacts</h2>
+        <p class="text-gray-500">View and manage all your saved contacts.</p>
+      </div>
+
+      <!-- Profile -->
+      <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition">
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">👤 Profile</h2>
+        <p class="text-gray-500">Update your personal details and settings.</p>
+      </div>
+
+      <!-- Features -->
+      <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition">
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">⚙ Features</h2>
+        <p class="text-gray-500">Explore all tools available in ContactVault.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <script>
+      console.log("this is profile page");
+    </script>
+  </body>
+</html>
